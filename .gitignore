@@ -103,5 +103,8 @@ dist
 # TernJS port file
 .tern-port
 
-# firebase
+# firebase — NEVER commit these
 src/firebaseConfig.json
+*serviceAccount*.json
+*serviceAccountKey*.json
+*credentials*.json
