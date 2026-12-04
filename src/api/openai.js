@@ -1,12 +1,8 @@
-import {
-	Configuration,
-	OpenAIApi
-} from "openai";
+import OpenAI from "openai";
 
-const configuration = new Configuration({
+const openai = new OpenAI({
 	apiKey: process.env.REACT_APP_CHATGPT_KEY,
 });
-const openai = new OpenAIApi(configuration);
 
 
 const prefixPrompt = `You are a virtual Personal Finance Assistant. You are capable of provide helpful responses along with useful suggestion when users needed.
@@ -76,12 +72,12 @@ const responseForModelGpt35Turbo = async (prompt, tokenOfPrompt) => {
 		...prompt
 	];
 
-	const completion = await openai.createChatCompletion({
+	const completion = await openai.chat.completions.create({
 		model: 'gpt-3.5-turbo',
 		temperature: 0.7,
 		messages: GPT35TurboMessage,
 		max_tokens: Math.max(1000, 0),
 	});
 
-	return completion.data.choices[0].message.content;
+	return completion.choices[0].message.content;
 }
